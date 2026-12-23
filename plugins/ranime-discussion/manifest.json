@@ -2,11 +2,11 @@
     "id": "kaks.ranime-discussion",
     "icon": "assets/icon.webp",
     "name": "r/anime Discussion",
-    "description": "Adds a button to the Now playing card that searches r/anime for the discussion of the episode you are watching.",
+    "description": "Adds buttons to the Now playing card and the item details page that search r/anime for the discussion of the episode you are watching or last watched.",
     "languages": ["mul"],
     "tags": ["anime"],
     "publisher": "Kaktus",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
@@ -25,5 +25,5 @@
     ],
     "kinds": [],
     "connectionFields": [],
-    "releaseNotes": "Fixes the r/anime button not showing after the player closes."
+    "releaseNotes": "Adds an r/anime button to the item details page and quick view for the last episode you watched, includes the season for later seasons, and only shows for anime. The Now playing button no longer depends on exact button labels."
 }
