@@ -4,10 +4,11 @@ function isAnime(item) {
 }
 
 // The "Now playing" card has no placement of its own, so a page surface adds the link to its DOM.
+// Returns undefined when there is no session, null when the session has no r/anime episode.
 async function findEpisodeSearchUrl(bridge) {
   const { items } = await bridge.query("/active-sessions")
   const session = items[0]
-  if (!session) return null
+  if (!session) return undefined
 
   const episode = await bridge.query(`/items/${encodeURIComponent(session.itemId)}`)
   if (!isAnime(episode)) return null
@@ -20,6 +21,9 @@ async function findEpisodeSearchUrl(bridge) {
   const q = encodeURIComponent(`${title} episode ${number}`)
   return `https://www.reddit.com/r/anime/search/?q=${q}&restrict_sr=1`
 }
+
+// Closing the player ends the session but the card stays, so remember the episode from while it played.
+let lastUrl = null
 
 // Anchors don't get button defaults, so these are set on top of the copied classes.
 const anchorStyle = "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;flex-shrink:0"
@@ -43,7 +47,9 @@ export default function surface({ page, bridge }) {
     stopButton.parentElement.append(link)
 
     findEpisodeSearchUrl(bridge)
-      .then((url) => {
+      .then((found) => {
+        if (found !== undefined) lastUrl = found
+        const url = found === undefined ? lastUrl : found
         if (!url || removed) return
         link.href = url
         link.hidden = false
