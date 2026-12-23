@@ -6,7 +6,7 @@
     "languages": ["mul"],
     "tags": ["anime"],
     "publisher": "Kaktus",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
@@ -25,5 +25,5 @@
     ],
     "kinds": [],
     "connectionFields": [],
-    "releaseNotes": "Adds an icon and only shows the r/anime button for anime."
+    "releaseNotes": "Keeps the r/anime button visible after the player closes."
 }

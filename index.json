@@ -25,12 +25,12 @@
     {
       "pluginId": "kaks.ranime-discussion",
       "name": "r/anime Discussion",
-      "version": "0.1.1",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.1.1.zip",
-      "digest": "6a194cf2dc51988309cdaae02a624068413c556cf6b27d6a4c9a34cda8b005dc",
+      "version": "0.1.2",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.1.2.zip",
+      "digest": "b0bc6079ec4c692c95ec69993eea0ee6dfab88793de3ba8769629b3a3a8aa938",
       "publisher": "Kaktus",
       "sdk": "^1.0.0",
-      "notes": "Adds an icon and only shows the r/anime button for anime.",
+      "notes": "Keeps the r/anime button visible after the player closes.",
       "description": "Adds a button to the Now playing card that searches r/anime for the discussion of the episode you are watching.",
       "languages": [
         "mul"

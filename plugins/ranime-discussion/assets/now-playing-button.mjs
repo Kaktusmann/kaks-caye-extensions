@@ -27,7 +27,8 @@ const anchorStyle = "display:inline-flex;align-items:center;justify-content:cent
 export default function surface({ page, bridge }) {
   // Watch the button itself: the card's buttons render after the details element does.
   return page.watch('[data-slot="now-playing-details"] button', (stopButton) => {
-    if (stopButton.textContent.trim() !== "Stop tracking") return
+    // After the player closes, the card swaps "Stop tracking" for "Resume".
+    if (!["Stop tracking", "Resume"].includes(stopButton.textContent.trim())) return
 
     let removed = false
     const link = document.createElement("a")

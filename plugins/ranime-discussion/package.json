@@ -1,6 +1,6 @@
 ﻿{
   "name": "kaks.ranime-discussion",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "r/anime Discussion",
   "main": "backend.js",
   "scripts": {
