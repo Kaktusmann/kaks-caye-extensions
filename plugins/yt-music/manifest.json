@@ -2,11 +2,11 @@
     "id": "kaks.yt-music",
     "icon": "assets/icon.svg",
     "name": "YouTube Music",
-    "description": "Finds artists, albums and tracks on YouTube Music and fills in covers, years and track lists.",
+    "description": "Finds artists, albums and tracks on YouTube Music and streams audio through yt-dlp.",
     "languages": ["mul"],
-    "tags": ["music"],
+    "tags": ["music", "stream"],
     "publisher": "Kaktus",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
@@ -16,7 +16,37 @@
         "http:https://music.youtube.com",
         "http:https://yt3.googleusercontent.com",
         "http:https://yt3.ggpht.com",
-        "http:https://lh3.googleusercontent.com"
+        "http:https://lh3.googleusercontent.com",
+        "http:https://*.googlevideo.com",
+        "cache",
+        "tool:yt-dlp"
+    ],
+    "tools": [
+        {
+            "name": "yt-dlp",
+            "kind": "executable",
+            "program": "yt-dlp",
+            "arguments": [
+                "--no-playlist",
+                "--no-warnings",
+                "--no-update",
+                "--skip-download",
+                "-f",
+                "{value:format}",
+                "--print-to-file",
+                "%(url)s",
+                "{output:url}",
+                "--print-to-file",
+                "%(ext)s|%(duration)s|%(abr)s|%(acodec)s|%(filesize,filesize_approx)s|%(available_at)s",
+                "{output:info}",
+                "--print-to-file",
+                "%(http_headers)j",
+                "{output:headers}",
+                "{value:url}"
+            ],
+            "timeoutSeconds": 60,
+            "description": "Resolves a YouTube Music track to a direct audio stream URL and headers."
+        }
     ],
     "providers": [
         {
@@ -29,9 +59,19 @@
                 { "tag": "ytm_album", "type": "album" }
             ],
             "connectionScopes": []
+        },
+        {
+            "id": "kaks.yt-music:source",
+            "name": "YouTube Music",
+            "methods": ["source.search", "source.read", "source.list", "source.find", "source.resolve"],
+            "kinds": ["caye.music:album", "caye.music:track"],
+            "connectionScopes": ["personal", "server"]
         }
     ],
     "kinds": [],
     "connectionFields": [],
-    "releaseNotes": "Fixes the caye package test contract check: catalog.read now returns an empty item for empty input."
+    "releaseNotes": "Adds audio playback: tracks stream through yt-dlp (approach from backreef.yt-music).",
+    "attribution": [
+        "Streaming approach based on Backreef's YouTube Music plugin (https://github.com/backreef/extensions)."
+    ]
 }
