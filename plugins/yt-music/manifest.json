@@ -1,0 +1,37 @@
+{
+    "id": "kaks.yt-music",
+    "icon": "assets/icon.svg",
+    "name": "YouTube Music",
+    "description": "Finds artists, albums and tracks on YouTube Music and fills in covers, years and track lists.",
+    "languages": ["mul"],
+    "tags": ["music"],
+    "publisher": "Kaktus",
+    "version": "0.2.2",
+    "license": "GPL-3.0-only",
+    "sdk": "^1.0.0",
+    "backend": "backend.js",
+    "resourceClass": "ordinary",
+    "dataVersion": 1,
+    "permissions": [
+        "http:https://music.youtube.com",
+        "http:https://yt3.googleusercontent.com",
+        "http:https://yt3.ggpht.com",
+        "http:https://lh3.googleusercontent.com"
+    ],
+    "providers": [
+        {
+            "id": "kaks.yt-music:catalog",
+            "name": "YouTube Music",
+            "methods": ["catalog.spec", "catalog.find", "catalog.read"],
+            "kinds": ["caye.music:artist", "caye.music:album", "caye.music:track"],
+            "identifierTags": [
+                { "tag": "ytm_artist", "type": "artist" },
+                { "tag": "ytm_album", "type": "album" }
+            ],
+            "connectionScopes": []
+        }
+    ],
+    "kinds": [],
+    "connectionFields": [],
+    "releaseNotes": "Fixes the caye package test contract check: catalog.read now returns an empty item for empty input."
+}

@@ -1,0 +1,29 @@
+{
+    "id": "kaks.ranime-discussion",
+    "icon": "assets/icon.webp",
+    "name": "r/anime Discussion",
+    "description": "Adds a button to the Now playing card that searches r/anime for the discussion of the episode you are watching.",
+    "languages": ["mul"],
+    "tags": ["anime"],
+    "publisher": "Kaktus",
+    "version": "0.1.1",
+    "license": "GPL-3.0-only",
+    "sdk": "^1.0.0",
+    "backend": "backend.js",
+    "resourceClass": "ordinary",
+    "dataVersion": 1,
+    "permissions": ["library.read", "api.playback"],
+    "providers": [],
+    "surfaces": [
+        {
+            "id": "now-playing-button",
+            "name": "r/anime Discussion",
+            "placement": "page",
+            "uiMode": "trusted",
+            "asset": "assets/now-playing-button.mjs"
+        }
+    ],
+    "kinds": [],
+    "connectionFields": [],
+    "releaseNotes": "Adds an icon and only shows the r/anime button for anime."
+}

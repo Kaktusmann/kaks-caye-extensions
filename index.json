@@ -1,0 +1,45 @@
+{
+  "publisher": "Kaktus",
+  "releases": [
+    {
+      "pluginId": "kaks.yt-music",
+      "name": "YouTube Music",
+      "version": "0.2.2",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.yt-music-0.2.2.zip",
+      "digest": "6f0d32eca7e20436bf1026e4b8c5170738c7ca805a0c7a16b74c405ef644e106",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "Fixes the caye package test contract check: catalog.read now returns an empty item for empty input.",
+      "description": "Finds artists, albums and tracks on YouTube Music and fills in covers, years and track lists.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "music"
+      ],
+      "capabilities": [
+        "metadata"
+      ],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.yt-music.svg"
+    },
+    {
+      "pluginId": "kaks.ranime-discussion",
+      "name": "r/anime Discussion",
+      "version": "0.1.1",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.1.1.zip",
+      "digest": "6a194cf2dc51988309cdaae02a624068413c556cf6b27d6a4c9a34cda8b005dc",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "Adds an icon and only shows the r/anime button for anime.",
+      "description": "Adds a button to the Now playing card that searches r/anime for the discussion of the episode you are watching.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "anime"
+      ],
+      "capabilities": [],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.ranime-discussion.webp"
+    }
+  ]
+}

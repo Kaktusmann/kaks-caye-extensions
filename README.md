@@ -1,0 +1,37 @@
+﻿# Kak's Caye Extensions
+
+Extensions for Caye.
+
+## Install
+
+Add this source in Caye:
+
+```
+https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/index.json
+```
+
+## Plugins
+
+| Plugin | Description |
+| --- | --- |
+| [YouTube Music](plugins/yt-music) | Artist, album and track metadata from YouTube Music |
+| [r/anime Discussion](plugins/ranime-discussion) | Button on the Now playing card that opens the r/anime discussion for the tracked episode |
+
+## Development
+
+Each plugin lives in `plugins/<name>/` with a `manifest.json`, `backend.js`, `LICENSE` and optional `assets/`.
+
+```sh
+caye package test --dir plugins/<name> --verbose
+```
+
+## Releasing
+
+Bump `version` in `manifest.json` and `package.json`, then:
+
+```sh
+node scripts/release.mjs <name> Kaktusmann/kaks-caye-extensions
+git add index.json zips icons && git commit && git push
+```
+
+The script packs the plugin into `zips/`, copies its icon to `icons/` and updates `index.json`.

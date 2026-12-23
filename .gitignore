@@ -1,0 +1,15 @@
+# Caye CLI binary (download separately)
+caye.exe
+
+# Build output and local state
+dist/
+.caye-state.json
+node_modules/
+
+# Local Claude Code settings
+.claude/
+.agents/
+
+# OS / editor
+.DS_Store
+Thumbs.db

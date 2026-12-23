@@ -1,0 +1,13 @@
+﻿{
+  "name": "kaks.ranime-discussion",
+  "version": "0.1.1",
+  "description": "r/anime Discussion",
+  "main": "backend.js",
+  "scripts": {
+    "dev": "caye package dev",
+    "test": "caye package test",
+    "pack": "caye package pack",
+    "share": "caye package share"
+  }
+}
+

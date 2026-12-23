@@ -1,0 +1,13 @@
+﻿{
+  "name": "kaks.yt-music",
+  "version": "0.2.2",
+  "description": "YouTube Music",
+  "main": "backend.js",
+  "scripts": {
+    "dev": "caye package dev",
+    "test": "caye package test",
+    "pack": "caye package pack",
+    "share": "caye package share"
+  }
+}
+
