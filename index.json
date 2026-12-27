@@ -19,6 +19,25 @@
       ],
       "capabilities": [],
       "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.ranime-discussion.webp"
+    },
+    {
+      "pluginId": "kaks.watch-order",
+      "name": "Anime Watch Order",
+      "version": "0.1.21",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.watch-order-0.1.21.zip",
+      "digest": "bdf8947e6b31a807c2425679d5e8c5e49158c21978d163b6f2e351eb76d43843",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "First release: a watch order graph and list for anime from AniList or MyAnimeList, with your list statuses.",
+      "description": "Adds a Watch order button to anime title pages that lists related seasons, movies and OVAs from AniList or MyAnimeList.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "anime"
+      ],
+      "capabilities": [],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.watch-order.svg"
     }
   ]
 }

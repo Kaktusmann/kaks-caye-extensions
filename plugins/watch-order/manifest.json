@@ -1,0 +1,45 @@
+{
+    "id": "kaks.watch-order",
+    "icon": "assets/icon.svg",
+    "name": "Anime Watch Order",
+    "description": "Adds a Watch order button to anime title pages that lists related seasons, movies and OVAs from AniList or MyAnimeList.",
+    "languages": ["mul"],
+    "tags": ["anime"],
+    "publisher": "Kaktus",
+    "version": "0.1.21",
+    "license": "GPL-3.0-only",
+    "sdk": "^1.0.0",
+    "backend": "backend.js",
+    "resourceClass": "ordinary",
+    "dataVersion": 1,
+    "permissions": ["library.read", "api.personal", "http:https://graphql.anilist.co", "http:https://jikanfortheweebs.midnightignite.me", "cache"],
+    "providers": [
+        {
+            "id": "kaks.watch-order:tools",
+            "name": "Anime Watch Order",
+            "methods": ["action.run"],
+            "kinds": [],
+            "connectionScopes": []
+        }
+    ],
+    "actions": [
+        {
+            "id": "kaks.watch-order:list",
+            "name": "Watch order",
+            "providerId": "kaks.watch-order:tools",
+            "target": "none"
+        }
+    ],
+    "surfaces": [
+        {
+            "id": "watch-order",
+            "name": "Watch order",
+            "placement": "item_details",
+            "uiMode": "trusted",
+            "asset": "assets/watch-order.mjs"
+        }
+    ],
+    "kinds": [],
+    "connectionFields": [],
+    "releaseNotes": "First release: a watch order graph and list for anime from AniList or MyAnimeList, with your list statuses."
+}

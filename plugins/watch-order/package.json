@@ -1,0 +1,12 @@
+{
+  "name": "kaks.watch-order",
+  "version": "0.1.21",
+  "description": "Anime Watch Order",
+  "main": "backend.js",
+  "scripts": {
+    "dev": "caye package dev",
+    "test": "caye package test",
+    "pack": "caye package pack",
+    "share": "caye package share"
+  }
+}
