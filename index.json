@@ -2,25 +2,6 @@
   "publisher": "Kaktus",
   "releases": [
     {
-      "pluginId": "kaks.ranime-discussion",
-      "name": "r/anime Discussion",
-      "version": "0.2.0",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.2.0.zip",
-      "digest": "9ce7125a70c918434e71c435f346b7dbc3e94865590f35162e9efb77de1127f2",
-      "publisher": "Kaktus",
-      "sdk": "^1.0.0",
-      "notes": "Adds an r/anime button to the item details page and quick view for the last episode you watched, includes the season for later seasons, and only shows for anime. The Now playing button no longer depends on exact button labels.",
-      "description": "Adds buttons to the Now playing card and the item details page that search r/anime for the discussion of the episode you are watching or last watched.",
-      "languages": [
-        "mul"
-      ],
-      "tags": [
-        "anime"
-      ],
-      "capabilities": [],
-      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.ranime-discussion.webp"
-    },
-    {
       "pluginId": "kaks.watch-order",
       "name": "Anime Watch Order",
       "version": "0.1.21",
@@ -38,6 +19,25 @@
       ],
       "capabilities": [],
       "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.watch-order.svg"
+    },
+    {
+      "pluginId": "kaks.ranime-discussion",
+      "name": "r/anime Discussion",
+      "version": "0.2.1",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.2.1.zip",
+      "digest": "e65b31cd3ddc5de23f3a47c4c4204f77b57ab84e95346053c8f23d3bd2e22d1d",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "Fixes the r/anime button sometimes staying at the top of unrelated screens.",
+      "description": "Adds buttons to the Now playing card and the item details page that search r/anime for the discussion of the episode you are watching or last watched.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "anime"
+      ],
+      "capabilities": [],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.ranime-discussion.webp"
     }
   ]
 }

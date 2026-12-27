@@ -53,25 +53,6 @@ function findActionButton(details) {
   return null
 }
 
-const detailsRoute = /^\/items\/([^/?#]+)/
-// "Play from <source>" in the episode list toolbar is a source picker, and "Watching" is the status button.
-const playButtonLabel = /^(resume|play|start|continue|watch(?!ing))(?! from)/i
-
-// The details page has no placement for a button, so it is added next to the play button.
-// Quick view shows the same hero, so every play button on screen gets its own link.
-function findPlayButtons() {
-  // The Now playing card has its own "Play" button.
-  const isPlayButton = (button) => playButtonLabel.test(button.textContent.trim()) && !button.closest('[data-slot="now-playing-details"]')
-  return [...document.querySelectorAll("button")].filter(isPlayButton)
-}
-
-// The play button is wrapped (split button with a chevron); climb to the row shared with the other actions.
-function findActionRow(playButton) {
-  let node = playButton
-  while (node.parentElement && node.parentElement.querySelectorAll("button").length < 4) node = node.parentElement
-  return node.parentElement ?? playButton.parentElement
-}
-
 async function findProgressSearchUrl(bridge, itemId) {
   const item = await bridge.query(`/items/${encodeURIComponent(itemId)}`)
   if (!isAnime(item)) return null
@@ -91,45 +72,38 @@ function createDetailsLink() {
   link.textContent = "r/anime"
   link.target = "_blank"
   link.rel = "noopener noreferrer"
-  // The play button's classes are a wide white pill, so the link is styled on its own to match "Watching".
   link.style.cssText = detailsLinkStyle
   link.hidden = true
   return link
 }
 
-function watchDetailsPage({ page, bridge }) {
+// The details page has no placement for a button, so it is added to the hero's action row.
+// Quick view renders the same hero.
+function watchDetailsPage({ bridge }) {
   const mounted = new Map() // action row -> { link, key }
 
-  // Quick view doesn't change the route, so prefer the item the play button sits in.
-  function itemIdFor(playButton) {
-    const fromDom = playButton.closest("[data-item-id]")?.getAttribute("data-item-id")
-    const fromRoute = detailsRoute.exec(page.route)?.[1]
-    return fromDom ?? (fromRoute && decodeURIComponent(fromRoute))
-  }
-
   function scan() {
-    for (const [row, entry] of mounted) {
-      if (row.isConnected) continue
-      entry.link.remove()
-      mounted.delete(row)
+    for (const row of mounted.keys()) {
+      if (!row.isConnected) mounted.delete(row)
     }
 
-    for (const playButton of findPlayButtons()) {
-      const row = findActionRow(playButton)
+    for (const row of document.querySelectorAll('[data-slot="item-hero-actions"]')) {
       const entry = mounted.get(row) ?? { link: createDetailsLink(), key: null }
       mounted.set(row, entry)
       if (entry.link.parentElement !== row) row.append(entry.link)
 
-      // The label carries the episode, so a change means progress moved.
-      const itemId = itemIdFor(playButton)
-      const key = `${itemId}:${playButton.textContent.trim()}`
+      // The row's labels carry the episode and status, so a change means progress may have moved.
+      const itemId = row.closest("[data-item-id]")?.getAttribute("data-item-id")
+      const key = `${itemId}:${row.textContent}`
       if (!itemId || key === entry.key) continue
       entry.key = key
+      // The row can be reused for another item, so the previous link must not stay up.
+      entry.link.hidden = true
       findProgressSearchUrl(bridge, itemId)
         .then((url) => {
-          if (entry.key !== key) return
-          entry.link.hidden = !url
-          if (url) entry.link.href = url
+          if (!url || entry.key !== key) return
+          entry.link.href = url
+          entry.link.hidden = false
         })
         .catch((error) => console.error("[ranime-discussion] details lookup failed:", error))
     }
