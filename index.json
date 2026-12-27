@@ -23,12 +23,12 @@
     {
       "pluginId": "kaks.ranime-discussion",
       "name": "r/anime Discussion",
-      "version": "0.2.1",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.2.1.zip",
-      "digest": "e65b31cd3ddc5de23f3a47c4c4204f77b57ab84e95346053c8f23d3bd2e22d1d",
+      "version": "0.2.2",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.ranime-discussion-0.2.2.zip",
+      "digest": "5dd6c887f48efc592fb97f14b9ebf00dd762b9c116e958630a191b7fa92eda7b",
       "publisher": "Kaktus",
       "sdk": "^1.0.0",
-      "notes": "Fixes the r/anime button sometimes staying at the top of unrelated screens.",
+      "notes": "Keeps the r/anime button in the button row after an episode finishes.",
       "description": "Adds buttons to the Now playing card and the item details page that search r/anime for the discussion of the episode you are watching or last watched.",
       "languages": [
         "mul"

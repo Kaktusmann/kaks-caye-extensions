@@ -6,7 +6,7 @@
     "languages": ["mul"],
     "tags": ["anime"],
     "publisher": "Kaktus",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
@@ -25,5 +25,5 @@
     ],
     "kinds": [],
     "connectionFields": [],
-    "releaseNotes": "Fixes the r/anime button sometimes staying at the top of unrelated screens."
+    "releaseNotes": "Keeps the r/anime button in the button row after an episode finishes."
 }

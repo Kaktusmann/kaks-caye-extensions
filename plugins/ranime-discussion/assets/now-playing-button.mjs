@@ -41,8 +41,8 @@ let lastUrl = null
 const anchorStyle = "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;flex-shrink:0"
 
 // Button labels differ between versions and platforms ("Stop tracking", "Stop player", "Resume",
-// "Play here instead"), so match loosely, in order of preference.
-const actionLabels = [/stop/i, /resume/i, /play here/i]
+// "Play here instead", "Play again"), so match loosely, in order of preference.
+const actionLabels = [/stop/i, /resume/i, /play (here|again)/i]
 
 function findActionButton(details) {
   const buttons = [...details.querySelectorAll("button")]
