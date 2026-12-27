@@ -1,7 +1,7 @@
 {
     "id": "kaks.yt-music",
-    "icon": "assets/icon.svg",
     "name": "YouTube Music",
+    "icon": "assets/icon.svg",
     "description": "Finds artists, albums and tracks on YouTube Music and streams audio through yt-dlp.",
     "languages": ["mul"],
     "tags": ["music", "stream"],
@@ -10,6 +10,7 @@
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
+    "sourceMap": "backend.js.map",
     "resourceClass": "ordinary",
     "dataVersion": 1,
     "permissions": [
@@ -70,8 +71,8 @@
     ],
     "kinds": [],
     "connectionFields": [],
-    "releaseNotes": "Adds audio playback: tracks stream through yt-dlp (approach from backreef.yt-music).",
+    "releaseNotes": "YouTube Music metadata and yt-dlp audio streaming.",
     "attribution": [
-        "Streaming approach based on Backreef's YouTube Music plugin (https://github.com/backreef/extensions)."
+        "Copy of Backreef's YouTube Music plugin (https://github.com/backreef/extensions)."
     ]
 }
