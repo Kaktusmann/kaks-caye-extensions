@@ -14,9 +14,11 @@ https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/index.jso
 
 | Plugin | Description |
 | --- | --- |
-| [YouTube Music](plugins/yt-music) | Artist, album and track metadata from YouTube Music |
 | [r/anime Discussion](plugins/ranime-discussion) | Button on the Now playing card that opens the r/anime discussion for the tracked episode |
 | [Anime Watch Order](plugins/watch-order) | Graph of an anime's related seasons, movies and OVAs from AniList or MyAnimeList, with your list statuses |
+
+For **YouTube Music**, use [Backreef's plugin](https://github.com/backreef/extensions) instead of the copy in this repository.
+The copy is not listed in this source.
 
 ## Development
 
