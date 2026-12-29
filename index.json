@@ -41,22 +41,23 @@
     },
     {
       "pluginId": "kaks.seriesgraph-ratings",
-      "name": "Series Graph Episode Ratings",
-      "version": "0.2.7",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.2.7.zip",
-      "digest": "419d0498c2695b653616fe31b2be0dcc3bb7b021d560fad2c873891e70ffa25b",
+      "name": "Series Graph",
+      "version": "0.5.8",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.5.8.zip",
+      "digest": "e75aa51f657fa06faa89e520dda4aea5e1fd29432ff1ab311502d018e9c532d2",
       "publisher": "Kaktus",
       "sdk": "^1.0.0",
-      "notes": "First release: colour-coded Series Graph community ratings on the episodes of TV shows in your library. Needs your own free Series Graph API key.",
-      "description": "Shows each episode's Series Graph community rating on TV show pages. Needs your own free Series Graph API key.",
+      "notes": "Sign in with Series Graph in one step, sync show and movie ratings both ways, rate episodes from their menu, and see ratings on anime whose seasons are numbered differently.",
+      "description": "Shows Series Graph ratings on episodes, and can rate episodes and sync your show and movie ratings.",
       "languages": [
         "mul"
       ],
       "tags": [
-        "ratings"
+        "ratings",
+        "tracker"
       ],
       "capabilities": [],
-      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.seriesgraph-ratings.svg"
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.seriesgraph-ratings.png"
     }
   ]
 }

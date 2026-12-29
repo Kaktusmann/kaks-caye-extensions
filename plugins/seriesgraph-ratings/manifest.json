@@ -1,25 +1,77 @@
 {
     "id": "kaks.seriesgraph-ratings",
-    "icon": "assets/icon.svg",
-    "name": "Series Graph Episode Ratings",
-    "description": "Shows each episode's Series Graph community rating on TV show pages. Needs your own free Series Graph API key.",
-    "languages": ["mul"],
-    "tags": ["ratings"],
+    "icon": "assets/icon.png",
+    "name": "Series Graph",
+    "description": "Shows Series Graph ratings on episodes, and can rate episodes and sync your show and movie ratings.",
+    "languages": [
+        "mul"
+    ],
+    "tags": [
+        "ratings",
+        "tracker"
+    ],
     "publisher": "Kaktus",
-    "version": "0.2.7",
+    "version": "0.5.8",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
     "resourceClass": "ordinary",
     "dataVersion": 1,
-    "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"],
+    "permissions": [
+        "library.read",
+        "http:https://api.seriesgraph.com",
+        "cache",
+        "records",
+        "secrets.read",
+        "api.actions"
+    ],
     "providers": [
         {
             "id": "kaks.seriesgraph-ratings:tools",
             "name": "Series Graph",
-            "methods": ["action.run"],
+            "methods": [
+                "action.run"
+            ],
             "kinds": [],
-            "connectionScopes": ["personal", "server"]
+            "connectionScopes": [
+                "personal",
+                "server"
+            ],
+            "connectionGroup": "seriesgraph"
+        },
+        {
+            "id": "kaks.seriesgraph-ratings:tracker",
+            "name": "Series Graph",
+            "methods": [
+                "tracker.pull",
+                "tracker.push",
+                "connect.start",
+                "connect.complete"
+            ],
+            "kinds": [],
+            "connectionScopes": [
+                "personal"
+            ],
+            "connectionGroup": "seriesgraph",
+            "tracks": [
+                {
+                    "providerId": "kaks.seriesgraph-ratings:tracker",
+                    "type": "show",
+                    "tag": "tmdbid",
+                    "tagTypes": [
+                        "tv",
+                        "tmdb"
+                    ]
+                },
+                {
+                    "providerId": "kaks.seriesgraph-ratings:tracker",
+                    "type": "movie",
+                    "tag": "tmdbid",
+                    "tagTypes": [
+                        "movie"
+                    ]
+                }
+            ]
         }
     ],
     "actions": [
@@ -28,21 +80,53 @@
             "name": "Series Graph ratings",
             "providerId": "kaks.seriesgraph-ratings:tools",
             "target": "selection",
-            "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"]
+            "permissions": [
+                "library.read",
+                "http:https://api.seriesgraph.com",
+                "cache",
+                "records",
+                "secrets.read",
+                "api.actions"
+            ]
         },
         {
             "id": "kaks.seriesgraph-ratings:show-url",
             "name": "Series Graph page",
             "providerId": "kaks.seriesgraph-ratings:tools",
             "target": "none",
-            "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"]
+            "permissions": [
+                "library.read",
+                "http:https://api.seriesgraph.com",
+                "cache",
+                "records",
+                "secrets.read",
+                "api.actions"
+            ]
         },
         {
             "id": "kaks.seriesgraph-ratings:fetch",
             "name": "Fetch Series Graph ratings",
             "providerId": "kaks.seriesgraph-ratings:tools",
             "target": "none",
-            "permissions": ["http:https://api.seriesgraph.com", "secrets.read"]
+            "permissions": [
+                "http:https://api.seriesgraph.com",
+                "secrets.read",
+                "records"
+            ]
+        },
+        {
+            "id": "kaks.seriesgraph-ratings:rate",
+            "name": "Rate on Series Graph",
+            "providerId": "kaks.seriesgraph-ratings:tools",
+            "target": "none",
+            "permissions": [
+                "library.read",
+                "http:https://api.seriesgraph.com",
+                "cache",
+                "records",
+                "secrets.read",
+                "api.actions"
+            ]
         }
     ],
     "surfaces": [
@@ -59,18 +143,36 @@
             "placement": "episode_sections",
             "uiMode": "trusted",
             "asset": "assets/attribution.mjs",
-            "kindIds": ["caye.movies-shows:show"]
+            "kindIds": [
+                "caye.movies-shows:show"
+            ]
+        },
+        {
+            "id": "rate-episode",
+            "name": "Rate on Series Graph",
+            "placement": "episode_actions",
+            "uiMode": "trusted",
+            "asset": "assets/rate-episode.mjs"
         }
     ],
     "kinds": [],
     "connectionFields": [
         {
             "id": "apiKey",
-            "label": "Series Graph API key",
+            "label": "Series Graph sign-in",
             "kind": "secret",
-            "required": true,
-            "hint": "Create one at https://seriesgraph.com/developers"
+            "required": false,
+            "hint": "Choose Sign in. Nothing else is needed for episode ratings."
+        },
+        {
+            "id": "syncRatings",
+            "label": "Sync my ratings",
+            "kind": "boolean",
+            "required": false,
+            "default": "false",
+            "scope": "personal",
+            "hint": "Optional. Lets you rate episodes, and syncs show and movie ratings both ways, adding your Caye scores to your public Series Graph profile. Turn on before signing in."
         }
     ],
-    "releaseNotes": "First release: colour-coded Series Graph community ratings on the episodes of TV shows in your library. Needs your own free Series Graph API key."
+    "releaseNotes": "Sign in with Series Graph in one step, sync show and movie ratings both ways, rate episodes from their menu, and see ratings on anime whose seasons are numbered differently."
 }
