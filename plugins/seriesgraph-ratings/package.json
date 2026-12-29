@@ -1,6 +1,6 @@
 {
   "name": "kaks.seriesgraph-ratings",
-  "version": "0.5.10",
+  "version": "0.6.0",
   "description": "Series Graph",
   "main": "backend.js",
   "scripts": {

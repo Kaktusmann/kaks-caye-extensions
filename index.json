@@ -42,12 +42,12 @@
     {
       "pluginId": "kaks.seriesgraph-ratings",
       "name": "Series Graph",
-      "version": "0.5.10",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.5.10.zip",
-      "digest": "7a7e33cc1fd2445b9dcb58ecd80ed156728866d4b48eec041350c1d119ba0b71",
+      "version": "0.6.0",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.6.0.zip",
+      "digest": "8e56f7b81cea0228452698d426ec6242b9ad7548a22797bfec6f4d9181e4bfe1",
       "publisher": "Kaktus",
       "sdk": "^1.0.0",
-      "notes": "Episode rating is now a Rate on Series Graph submenu, and the episode menu no longer jumps as it opens.",
+      "notes": "Fixes wrong or missing episode ratings on shows whose seasons TVDB and TMDB number differently.",
       "description": "Shows Series Graph ratings on episodes, and can rate episodes and sync your show and movie ratings.",
       "languages": [
         "mul"

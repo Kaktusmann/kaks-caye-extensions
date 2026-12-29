@@ -11,7 +11,7 @@
         "tracker"
     ],
     "publisher": "Kaktus",
-    "version": "0.5.10",
+    "version": "0.6.0",
     "license": "GPL-3.0-only",
     "sdk": "^1.0.0",
     "backend": "backend.js",
@@ -23,7 +23,8 @@
         "cache",
         "records",
         "secrets.read",
-        "api.actions"
+        "api.actions",
+        "api.read"
     ],
     "providers": [
         {
@@ -86,7 +87,8 @@
                 "cache",
                 "records",
                 "secrets.read",
-                "api.actions"
+                "api.actions",
+                "api.read"
             ]
         },
         {
@@ -125,7 +127,8 @@
                 "cache",
                 "records",
                 "secrets.read",
-                "api.actions"
+                "api.actions",
+                "api.read"
             ]
         }
     ],
@@ -174,5 +177,5 @@
             "hint": "Optional. Lets you rate episodes, and syncs show and movie ratings both ways, adding your Caye scores to your public Series Graph profile. Turn on before signing in."
         }
     ],
-    "releaseNotes": "Episode rating is now a Rate on Series Graph submenu, and the episode menu no longer jumps as it opens."
+    "releaseNotes": "Fixes wrong or missing episode ratings on shows whose seasons TVDB and TMDB number differently."
 }

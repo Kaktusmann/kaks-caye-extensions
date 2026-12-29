@@ -32,9 +32,9 @@ the community one. These stay on Series Graph: Caye has no episode ratings of it
 
 ## Badges
 
-Only shows in your library get ratings, and they need a TMDB match in Caye. Episodes are matched by season and
-episode number, or by overall episode number for a season Series Graph has no ratings under, as when TMDB keeps an
-anime in one long season. Other numbering differences can leave ratings missing or shifted. Ratings are cached for 12 hours.
+Only shows in your library get ratings, and they need a TMDB match in Caye. Series Graph numbers episodes as TMDB does,
+so each episode is matched to TMDB's list by title, then by number and air date, then by air date alone. An episode that
+can't be matched shows no rating. Ratings are cached for 12 hours.
 
 The score colours, the Series Graph icon on each badge, the links and the score buttons come from trusted surfaces,
 so Caye asks the owner to trust the plugin on install.

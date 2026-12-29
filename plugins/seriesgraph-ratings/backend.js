@@ -195,18 +195,106 @@ const getItem = (itemId) => caye.request("getItem", { path: { itemId } })
 
 const tmdbId = (show) => show.links?.find((link) => link.ref.providerId === "caye.movies-shows:tmdb" && link.ref.type === "tv")?.ref.nativeId
 
-const numberField = (item, name) => item.fields?.find((field) => field.field === name)?.value.number
-
 const byNumber = (episodes) => new Map(episodes.map((episode) => [`${episode.season}:${episode.episode}`, episode]))
 
-// TMDB, which Series Graph follows, often keeps an anime in one long season that TVDB splits up.
-function episodeKey(item, ratedSeasons) {
-  const season = numberField(item, "caye:season")
-  if (ratedSeasons.has(season)) return `${season}:${numberField(item, "caye:number")}`
-  return `1:${numberField(item, "caye:absolute")}`
+// Matching episodes to TMDB, whose numbering Series Graph follows. Libraries numbered by TVDB often split or
+// group seasons differently, so season and number alone would show another episode's rating.
+
+async function readPages(load) {
+  const items = []
+  let cursor
+  do {
+    const page = await load(cursor)
+    items.push(...page.items)
+    cursor = page.page?.nextCursor
+  } while (cursor)
+  return items
 }
 
-const seasonsOf = (episodes) => new Set(episodes.map((episode) => episode.season))
+function toAiring(episode) {
+  const field = (name) => episode.fields?.find((entry) => entry.field === name)?.value
+  return {
+    id: episode.id,
+    title: episode.name ?? "",
+    season: field("caye:season")?.number,
+    number: field("caye:number")?.number,
+    date: field("caye.movies-shows:airs")?.text?.slice(0, 10),
+  }
+}
+
+const tmdbAirings = (id) =>
+  cached(`tmdb-episodes:${id}`, communityCacheSeconds, async () => {
+    const ref = { providerId: "caye.movies-shows:tmdb", type: "tv", nativeId: id }
+    const episodes = await readPages((cursor) => caye.request("listProviderChildren", { body: { ref, limit: pageSize, ...(cursor && { cursor }) } }))
+    return episodes.map(toAiring)
+  })
+
+const libraryAirings = async (showId) =>
+  (await readPages((cursor) => caye.request("listChildren", { path: { itemId: showId }, query: { limit: 200, ...(cursor && { cursor }) } }))).map(toAiring)
+
+const slot = (episode) => `${episode.season}:${episode.number}`
+const dayMs = 24 * 60 * 60 * 1000
+const daysApart = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / dayMs
+const inOrder = (a, b) => a.season - b.season || a.number - b.number
+
+function titleKey(episode) {
+  const title = episode.title.toLowerCase().replace(/[\s!-\/:-@[-`{-~]/g, "")
+  // Placeholder names say nothing about which episode it is.
+  return /^(episode\d*|tba)?$/.test(title) ? null : title
+}
+
+// The episodes whose title no other episode in the list shares.
+function uniqueTitles(episodes) {
+  const titles = new Map()
+  for (const episode of episodes) {
+    const title = titleKey(episode)
+    if (title) titles.set(title, titles.has(title) ? null : episode)
+  }
+  return titles
+}
+
+// Library item id -> "season:number" on TMDB. Episodes that can't be told apart get no entry.
+function matchEpisodes(library, tmdb) {
+  const matches = new Map()
+  const taken = new Set()
+  const unmatched = () => library.filter((episode) => !matches.has(episode.id))
+  const free = () => tmdb.filter((episode) => !taken.has(slot(episode)))
+  const match = (episode, found) => {
+    matches.set(episode.id, slot(found))
+    taken.add(slot(found))
+  }
+
+  const libraryTitles = uniqueTitles(library)
+  const tmdbTitles = uniqueTitles(tmdb)
+  for (const [title, episode] of libraryTitles) {
+    if (episode && tmdbTitles.get(title)) match(episode, tmdbTitles.get(title))
+  }
+
+  const bySlot = new Map(tmdb.map((episode) => [slot(episode), episode]))
+  for (const episode of unmatched()) {
+    const found = bySlot.get(slot(episode))
+    if (found && !taken.has(slot(found)) && daysApart(episode.date, found.date) <= 1) match(episode, found)
+  }
+
+  // Same air date, such as a TVDB season TMDB lists as specials. Several on one day pair up in order.
+  for (const date of new Set(unmatched().map((episode) => episode.date).filter(Boolean))) {
+    const aired = unmatched().filter((episode) => episode.date === date).sort(inOrder)
+    const sameDay = free().filter((episode) => episode.date === date)
+    const found = (sameDay.length ? sameDay : free().filter((episode) => daysApart(episode.date, date) <= 1)).sort(inOrder)
+    if (found.length === aired.length) aired.forEach((episode, index) => match(episode, found[index]))
+  }
+
+  // No usable title or date: trust the number only where the whole season has the same length on both sides.
+  const length = (episodes, season) => episodes.filter((episode) => episode.season === season).length
+  for (const episode of unmatched()) {
+    const found = bySlot.get(slot(episode))
+    if (found && !taken.has(slot(found)) && episode.season > 0 && length(library, episode.season) === length(tmdb, episode.season)) match(episode, found)
+  }
+
+  return matches
+}
+
+const episodeKeys = async (showId, id) => matchEpisodes(await libraryAirings(showId), await tmdbAirings(id))
 
 async function savedConnectionId() {
   const connectionId = (await readRecord(connectionRecord))?.value.object.id.text
@@ -283,14 +371,15 @@ async function episodeBadges(ids) {
   // One show at a time keeps well under Series Graph's 5 requests per second.
   for (const showId of showIds) {
     const show = await getItem(showId)
-    const community = (await showRatings(show)).episodes
-    const communityByKey = byNumber(community)
+    const id = tmdbId(show)
+    if (!id) continue
+    const communityByKey = byNumber((await showRatings(show)).episodes)
     const ownByKey = byNumber(await memberRatings(show))
-    const ratedSeasons = seasonsOf(community)
+    const keys = await episodeKeys(showId, id)
 
     for (const { targetId, item } of episodes) {
       if (item.parentId !== showId) continue
-      const key = episodeKey(item, ratedSeasons)
+      const key = keys.get(item.id)
       if (communityByKey.has(key) || ownByKey.has(key)) badges.push(toBadge(targetId, communityByKey.get(key), ownByKey.get(key)))
     }
   }
@@ -313,7 +402,8 @@ async function rateEpisode(itemId, score) {
   const id = tmdbId(show)
   if (!id) return { message: "This show has no TMDB match." }
 
-  const key = episodeKey(item, seasonsOf((await showRatings(show)).episodes))
+  const key = (await episodeKeys(item.parentId, id)).get(item.id)
+  if (!key) return { message: "This episode couldn't be matched to one on TMDB." }
   const ownScore = (episodes) => byNumber(episodes).get(key)?.rating ?? null
   if (score === undefined) return { score: ownScore(await memberRatings(show)) }
 
