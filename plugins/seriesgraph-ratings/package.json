@@ -1,0 +1,12 @@
+{
+  "name": "kaks.seriesgraph-ratings",
+  "version": "0.2.7",
+  "description": "Series Graph Episode Ratings",
+  "main": "backend.js",
+  "scripts": {
+    "dev": "caye package dev",
+    "test": "caye package test",
+    "pack": "caye package pack",
+    "share": "caye package share"
+  }
+}

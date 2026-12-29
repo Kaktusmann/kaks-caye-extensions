@@ -1,0 +1,76 @@
+{
+    "id": "kaks.seriesgraph-ratings",
+    "icon": "assets/icon.svg",
+    "name": "Series Graph Episode Ratings",
+    "description": "Shows each episode's Series Graph community rating on TV show pages. Needs your own free Series Graph API key.",
+    "languages": ["mul"],
+    "tags": ["ratings"],
+    "publisher": "Kaktus",
+    "version": "0.2.7",
+    "license": "GPL-3.0-only",
+    "sdk": "^1.0.0",
+    "backend": "backend.js",
+    "resourceClass": "ordinary",
+    "dataVersion": 1,
+    "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"],
+    "providers": [
+        {
+            "id": "kaks.seriesgraph-ratings:tools",
+            "name": "Series Graph",
+            "methods": ["action.run"],
+            "kinds": [],
+            "connectionScopes": ["personal", "server"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "kaks.seriesgraph-ratings:badges",
+            "name": "Series Graph ratings",
+            "providerId": "kaks.seriesgraph-ratings:tools",
+            "target": "selection",
+            "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"]
+        },
+        {
+            "id": "kaks.seriesgraph-ratings:show-url",
+            "name": "Series Graph page",
+            "providerId": "kaks.seriesgraph-ratings:tools",
+            "target": "none",
+            "permissions": ["library.read", "http:https://api.seriesgraph.com", "cache", "records", "secrets.read", "api.actions"]
+        },
+        {
+            "id": "kaks.seriesgraph-ratings:fetch",
+            "name": "Fetch Series Graph ratings",
+            "providerId": "kaks.seriesgraph-ratings:tools",
+            "target": "none",
+            "permissions": ["http:https://api.seriesgraph.com", "secrets.read"]
+        }
+    ],
+    "surfaces": [
+        {
+            "id": "episode-ratings",
+            "name": "Series Graph episode ratings",
+            "placement": "episode_badges",
+            "uiMode": "declarative",
+            "asset": "assets/episode-badges.json"
+        },
+        {
+            "id": "attribution",
+            "name": "Series Graph link",
+            "placement": "episode_sections",
+            "uiMode": "trusted",
+            "asset": "assets/attribution.mjs",
+            "kindIds": ["caye.movies-shows:show"]
+        }
+    ],
+    "kinds": [],
+    "connectionFields": [
+        {
+            "id": "apiKey",
+            "label": "Series Graph API key",
+            "kind": "secret",
+            "required": true,
+            "hint": "Create one at https://seriesgraph.com/developers"
+        }
+    ],
+    "releaseNotes": "First release: colour-coded Series Graph community ratings on the episodes of TV shows in your library. Needs your own free Series Graph API key."
+}

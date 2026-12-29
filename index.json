@@ -38,6 +38,25 @@
       ],
       "capabilities": [],
       "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.ranime-discussion.webp"
+    },
+    {
+      "pluginId": "kaks.seriesgraph-ratings",
+      "name": "Series Graph Episode Ratings",
+      "version": "0.2.7",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.2.7.zip",
+      "digest": "419d0498c2695b653616fe31b2be0dcc3bb7b021d560fad2c873891e70ffa25b",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "First release: colour-coded Series Graph community ratings on the episodes of TV shows in your library. Needs your own free Series Graph API key.",
+      "description": "Shows each episode's Series Graph community rating on TV show pages. Needs your own free Series Graph API key.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "ratings"
+      ],
+      "capabilities": [],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.seriesgraph-ratings.svg"
     }
   ]
 }
