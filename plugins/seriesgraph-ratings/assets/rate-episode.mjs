@@ -1,4 +1,4 @@
-// A menu entry can't ask for a score, so the episode menu gets the scores themselves.
+// A menu entry can't ask for a score, so the episode menu gets a submenu of scores.
 const scores = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 // The same colours as the episode badges.
 const scoreColor = (score) => (score >= 9 ? "#22c55e" : score >= 8 ? "#84cc16" : score >= 7 ? "#eab308" : score >= 6 ? "#f97316" : "#ef4444")
@@ -10,7 +10,11 @@ function announce(episodeId, score) {
   window.dispatchEvent(new Event("seriesgraph:rated"))
 }
 
-export default function surface({ React, bridge }) {
+// Whether the menu row shows, remembered so it is there as the menu opens and nothing moves afterwards.
+// The script on the episodes page records it too, before any menu has been opened.
+const canRateKey = "seriesgraph:can-rate"
+
+export default function surface({ React, ui, bridge }) {
   const h = React.createElement
   const text = (value) => ({ kind: "text", text: value })
 
@@ -20,18 +24,21 @@ export default function surface({ React, bridge }) {
     const enabled = items.filter((connection) => connection.enabled)
     const connection = enabled.find((candidate) => candidate.scope === "personal") ?? enabled[0]
     const sync = connection?.settings?.object?.syncRatings
-    return sync?.boolean === true || sync?.text === "true"
+    const allowed = sync?.boolean === true || sync?.text === "true"
+    localStorage.setItem(canRateKey, String(allowed))
+    return allowed
   }
 
   function Rate({ episodeId }) {
     const [score, setScore] = React.useState(null)
-    const [message, setMessage] = React.useState("Loading your rating…")
+    const [message, setMessage] = React.useState("")
     const [busy, setBusy] = React.useState(true)
 
     function run(chosen) {
       const object = { episodeId: text(episodeId) }
       if (chosen !== undefined) object.score = { kind: "number", number: chosen }
       setBusy(true)
+      setMessage("")
       bridge
         .action("kaks.seriesgraph-ratings:rate", { kind: "object", object })
         .then((result) => {
@@ -71,22 +78,39 @@ export default function surface({ React, bridge }) {
         ...(value === score ? { background: scoreColor(value), color: "#111" } : { background: "rgba(128,128,128,0.15)" }),
       })
 
+    // The status line is always there, so messages don't change the height.
+    const status = message || (score ? `Your rating: ${score}` : busy ? "Loading your rating…" : "Not rated yet")
     return h(
       "div",
-      { style: { display: "flex", flexDirection: "column", gap: "0.5rem", padding: "0.5rem 0.75rem", width: "15rem", fontSize: "0.875rem" } },
+      { style: { display: "flex", flexDirection: "column", gap: "0.5rem", padding: "0.5rem", width: "14rem" } },
       h(
         "div",
-        { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", opacity: 0.7, fontSize: "0.75rem" } },
-        h("span", null, score ? `Your Series Graph rating: ${score}` : "Rate on Series Graph"),
+        { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", opacity: 0.7, fontSize: "0.75rem" } },
+        h("span", { title: status, style: { overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" } }, status),
         score ? button(0, "Remove", { background: "none", padding: 0, textDecoration: "underline" }) : null,
       ),
       h("div", { style: { display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0.375rem" } }, scores.map(scoreButton)),
-      message ? h("span", { style: { fontSize: "0.75rem", opacity: 0.7 } }, message) : null,
+    )
+  }
+
+  const star = h(
+    "svg",
+    { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "round", "aria-hidden": true },
+    h("path", { d: "m12 3 2.8 5.7 6.2.9-4.500 4.400 1.100 6.200-5.600-2.900-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z" }),
+  )
+
+  // Caye's own submenu parts, so it looks and behaves like Manage. The scores mount, and so load, only when it opens.
+  function Submenu({ episodeId }) {
+    return h(
+      ui.DropdownMenuSub,
+      null,
+      h(ui.DropdownMenuSubTrigger, null, star, "Rate on Series Graph"),
+      h(ui.DropdownMenuSubContent, null, h(Rate, { episodeId })),
     )
   }
 
   return function RateEpisode({ context }) {
-    const [allowed, setAllowed] = React.useState(false)
+    const [allowed, setAllowed] = React.useState(() => localStorage.getItem(canRateKey) === "true")
 
     React.useEffect(() => {
       canRate()
@@ -94,6 +118,6 @@ export default function surface({ React, bridge }) {
         .catch((error) => console.error("[seriesgraph] connection lookup failed:", error))
     }, [])
 
-    return allowed && context.episodeId ? h(Rate, { key: context.episodeId, episodeId: context.episodeId }) : null
+    return allowed && context.episodeId ? h(Submenu, { key: context.episodeId, episodeId: context.episodeId }) : null
   }
 }

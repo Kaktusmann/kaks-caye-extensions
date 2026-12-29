@@ -27,7 +27,7 @@ unencrypted in the plugin's stored data.
 
 ## Episode ratings
 
-With **Sync my ratings** on, an episode's menu has score buttons, and its badge shows your score after a star, next to
+With **Sync my ratings** on, an episode's menu has **Rate on Series Graph**, a submenu of score buttons, and its badge shows your score after a star, next to
 the community one. These stay on Series Graph: Caye has no episode ratings of its own.
 
 ## Badges

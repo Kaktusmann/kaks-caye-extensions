@@ -42,12 +42,12 @@
     {
       "pluginId": "kaks.seriesgraph-ratings",
       "name": "Series Graph",
-      "version": "0.5.8",
-      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.5.8.zip",
-      "digest": "e75aa51f657fa06faa89e520dda4aea5e1fd29432ff1ab311502d018e9c532d2",
+      "version": "0.5.10",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.seriesgraph-ratings-0.5.10.zip",
+      "digest": "7a7e33cc1fd2445b9dcb58ecd80ed156728866d4b48eec041350c1d119ba0b71",
       "publisher": "Kaktus",
       "sdk": "^1.0.0",
-      "notes": "Sign in with Series Graph in one step, sync show and movie ratings both ways, rate episodes from their menu, and see ratings on anime whose seasons are numbered differently.",
+      "notes": "Episode rating is now a Rate on Series Graph submenu, and the episode menu no longer jumps as it opens.",
       "description": "Shows Series Graph ratings on episodes, and can rate episodes and sync your show and movie ratings.",
       "languages": [
         "mul"

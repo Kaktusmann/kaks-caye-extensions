@@ -98,6 +98,9 @@ export default function surface({ React, bridge }) {
     const enabled = items.filter((connection) => connection.enabled)
     const connection = enabled.find((candidate) => candidate.scope === "personal") ?? enabled[0]
     if (!connection) throw new Error("sign in to Series Graph on the plugin's page")
+    // Read by the episode menu, so its rating row is there as the menu opens.
+    const sync = connection.settings?.object?.syncRatings
+    localStorage.setItem("seriesgraph:can-rate", String(sync?.boolean === true || sync?.text === "true"))
 
     const text = (value) => ({ kind: "text", text: value })
     const input = { kind: "object", object: { itemId: text(itemId), connectionId: text(connection.id) } }
