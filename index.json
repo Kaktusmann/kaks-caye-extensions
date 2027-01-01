@@ -58,6 +58,25 @@
       ],
       "capabilities": [],
       "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.seriesgraph-ratings.png"
+    },
+    {
+      "pluginId": "kaks.livechart-schedule",
+      "name": "LiveChart Schedule",
+      "version": "0.2.2",
+      "url": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/zips/kaks.livechart-schedule-0.2.2.zip",
+      "digest": "e00c6021df16360dad701241e9af499d1684272704a8fda5eabdd20781f172e1",
+      "publisher": "Kaktus",
+      "sdk": "^1.0.0",
+      "notes": "First release: Japan broadcast, simulcast and dub release times for anime, from LiveChart and AniList.",
+      "description": "Adds LiveChart's Japan broadcast, simulcast and dub release times to anime, for Caye's Release times setting.",
+      "languages": [
+        "mul"
+      ],
+      "tags": [
+        "anime"
+      ],
+      "capabilities": [],
+      "icon": "https://raw.githubusercontent.com/Kaktusmann/kaks-caye-extensions/main/icons/kaks.livechart-schedule.png"
     }
   ]
 }

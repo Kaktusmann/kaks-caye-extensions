@@ -1,0 +1,27 @@
+{
+    "id": "kaks.livechart-schedule",
+    "icon": "assets/icon.png",
+    "name": "LiveChart Schedule",
+    "description": "Adds LiveChart's Japan broadcast, simulcast and dub release times to anime, for Caye's Release times setting.",
+    "languages": ["mul"],
+    "tags": ["anime"],
+    "publisher": "Kaktus",
+    "version": "0.2.2",
+    "license": "GPL-3.0-only",
+    "sdk": "^1.0.0",
+    "backend": "backend.js",
+    "resourceClass": "ordinary",
+    "dataVersion": 1,
+    "permissions": ["http:https://www.livechart.me", "http:https://graphql.anilist.co", "cache.read", "cache.write"],
+    "providers": [
+        {
+            "id": "kaks.livechart-schedule:supplement",
+            "name": "LiveChart",
+            "methods": ["supplement.read"],
+            "kinds": ["caye.movies-shows:show", "caye:container"],
+            "connectionScopes": []
+        }
+    ],
+    "kinds": [],
+    "releaseNotes": "First release: Japan broadcast, simulcast and dub release times for anime, from LiveChart and AniList."
+}
